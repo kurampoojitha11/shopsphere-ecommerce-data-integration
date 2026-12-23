@@ -1,0 +1,9 @@
+Column	Description
+order_id	Common order ID
+customer_id	Unified customer ID
+product_id	Unified product ID
+order_date	Standardised order date
+quantity	Ordered quantity
+unit_price	Product price
+order_status	Order status
+source_system	Website or Mobile
