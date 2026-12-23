@@ -1,0 +1,11 @@
+order_id,customer_id,order_date,source_system,order_status
+W1001,C001,2026-09-01,Website,Delivered
+W1002,C002,2026-09-02,Website,Delivered
+W1003,C003,2026-09-03,Website,Delivered
+W1004,C004,2026-09-04,Website,Shipped
+W1005,C005,2026-09-05,Website,Delivered
+W1006,C006,2026-09-06,Website,Pending
+W1007,C007,2026-09-07,Website,Processing
+W1008,C008,2026-09-08,Website,Delivered
+W1009,C009,2026-09-09,Website,Delivered
+W1010,C010,2026-09-10,Website,Shipped
