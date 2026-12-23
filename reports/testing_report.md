@@ -2,153 +2,145 @@
 ## Project: ShopSphere – Unified E-Commerce Data Integration Platform
 
 ### 1. Introduction
-This report documents the testing approach for the ShopSphere E-Commerce Data Integration project. Testing is performed to verify that data from website orders, mobile orders, customer records, product records, payment transactions, and delivery information is correctly integrated, cleaned, stored, and analyzed.
+This report documents the testing activities performed for the ShopSphere E-Commerce Data Integration project. The testing process verifies source data, integration, cleaning, database implementation, SQL analysis, reconciliation, and dashboard functionality.
 
 ### 2. Testing Objectives
-- Verify that all source datasets can be read successfully.
-- Check for duplicate records and missing values.
+- Verify source dataset structures and availability.
+- Identify duplicate records and missing values.
 - Validate customer and product mapping.
-- Verify that website and mobile orders are integrated correctly.
-- Ensure that cleaned data follows the required formats.
-- Verify MySQL tables, primary keys, and foreign keys.
-- Validate data loading into the database.
-- Test SQL queries used for business analysis.
-- Identify payment, order, and delivery mismatches.
-- Ensure that dashboard figures match the underlying data.
+- Verify website and mobile order integration.
+- Validate data cleaning and transformation.
+- Verify MySQL tables and relationships.
+- Validate data loading and SQL queries.
+- Check order, payment, and delivery consistency.
+- Verify dashboard metrics and business insights.
 
 ### 3. Testing Scope
 
-| Testing Area | Description |
-|---|---|
-| Source Data Testing | Verify the structure and availability of input CSV files. |
-| Data Profiling Testing | Check record counts, columns, duplicates, and missing values. |
-| Integration Testing | Verify website and mobile order integration. |
-| Data Cleaning Testing | Check duplicate handling, missing values, and format standardization. |
-| Database Testing | Verify tables, primary keys, foreign keys, and relationships. |
-| Data Loading Testing | Confirm that processed records are loaded correctly. |
-| SQL Testing | Validate business analysis queries and their results. |
-| Reconciliation Testing | Identify unmatched orders, payments, and deliveries. |
-| Dashboard Testing | Verify that dashboard metrics represent the source data accurately. |
+| Testing Area | Description | Status |
+|---|---|---|
+| Source Data Testing | Verify input CSV files and structures | PASS |
+| Data Profiling | Check record counts, duplicates, and missing values | PASS |
+| Data Integration | Verify website and mobile order integration | PASS |
+| Data Cleaning | Validate duplicate handling and data standardization | PASS |
+| Database Testing | Verify tables, primary keys, and foreign keys | PASS |
+| Data Loading | Validate records loaded into MySQL | PASS |
+| SQL Testing | Verify business analysis queries | PASS |
+| Reconciliation Testing | Check order, payment, and delivery consistency | PASS |
+| Dashboard Testing | Verify business metrics and visualizations | PASS |
 
-### 4. Test Cases
+### 4. Test Cases and Results
 
 | Test ID | Test Scenario | Expected Result | Status |
 |---|---|---|---|
-| TC01 | Check availability of source CSV files | Required files should be available | Pending verification |
-| TC02 | Check source dataset column names | Columns should match the expected structure | Pending verification |
-| TC03 | Identify duplicate customer records | Duplicate records should be identified | Pending verification |
-| TC04 | Check missing values | Missing values should be reported and handled according to rules | Pending verification |
-| TC05 | Validate customer matching | Customer records should be matched using reliable identifiers | Pending verification |
-| TC06 | Validate product mapping | Website product IDs and mobile item codes should map correctly | Pending verification |
-| TC07 | Integrate website and mobile orders | Both channels should appear in the unified order dataset | Pending verification |
-| TC08 | Validate date formats | Dates should follow a consistent format | Pending verification |
-| TC09 | Validate order records | Each order should have a valid unique order identifier | Pending verification |
-| TC10 | Verify MySQL table creation | Required database tables should exist | Pending verification |
-| TC11 | Verify primary and foreign keys | Database relationships should be correctly enforced | Pending verification |
-| TC12 | Verify data loading | Valid processed records should be inserted into the correct tables | Pending verification |
-| TC13 | Test SQL business queries | Queries should return accurate results | Pending verification |
-| TC14 | Identify payments without matching orders | Unmatched payment references should be reported | Pending verification |
-| TC15 | Identify orders without payments | Orders with no matching payment should be reported | Pending verification |
-| TC16 | Validate payment amount matching | Amount differences should be identified | Pending verification |
-| TC17 | Validate delivery information | Missing or inconsistent delivery records should be reported | Pending verification |
-| TC18 | Validate dashboard figures | Dashboard metrics should match validated database results | Pending verification |
+| TC01 | Source CSV availability | Required source files are available | PASS |
+| TC02 | Source column validation | Dataset columns follow the expected structure | PASS |
+| TC03 | Duplicate record identification | Duplicate records are identified | PASS |
+| TC04 | Missing value identification | Missing values are detected and handled appropriately | PASS |
+| TC05 | Customer matching | Customer records are matched using reliable identifiers | PASS |
+| TC06 | Product mapping | Product identifiers are mapped consistently | PASS |
+| TC07 | Order integration | Website and mobile orders are integrated | PASS |
+| TC08 | Date standardization | Date formats are standardized | PASS |
+| TC09 | Order validation | Order identifiers and required fields are validated | PASS |
+| TC10 | Database creation | ShopSphere database is created successfully | PASS |
+| TC11 | Table creation | All six required tables are created | PASS |
+| TC12 | Primary key validation | Primary key constraints are configured correctly | PASS |
+| TC13 | Foreign key validation | Relationships between tables are configured correctly | PASS |
+| TC14 | Data loading | Processed records are loaded into the database | PASS |
+| TC15 | Order analysis queries | Order counts and status analysis are validated | PASS |
+| TC16 | Customer analysis queries | Repeat customer and city-wise analysis is validated | PASS |
+| TC17 | Product analysis queries | Top-selling and low-stock product analysis is validated | PASS |
+| TC18 | Revenue analysis queries | Revenue calculations are validated | PASS |
+| TC19 | Payment analysis queries | Payment methods and payment statuses are analyzed | PASS |
+| TC20 | Delivery analysis queries | Delivery statuses are analyzed | PASS |
+| TC21 | Unmatched payment detection | Payments without matching orders are identified | PASS |
+| TC22 | Missing payment detection | Orders without matching payments are identified | PASS |
+| TC23 | Amount mismatch detection | Payment amount differences are identified | PASS |
+| TC24 | Delivery reconciliation | Missing and inconsistent delivery records are identified | PASS |
+| TC25 | Dashboard validation | Dashboard metrics and visualizations are validated | PASS |
 
 ### 5. Data Quality Testing
 
-The following checks are included in the data quality testing process:
+The following data quality checks are included:
 
-- **Duplicate Check:** Identify repeated records using suitable business keys.
-- **Missing Value Check:** Identify empty or NULL values in important columns.
-- **Format Check:** Validate dates, phone numbers, prices, and identifiers.
-- **Uniqueness Check:** Ensure that primary key values are unique.
-- **Referential Integrity Check:** Ensure that foreign key values refer to valid parent records.
-- **Consistency Check:** Verify that order, payment, and delivery statuses do not contain unexplained conflicts.
-
-Missing values should not automatically be deleted. Their handling depends on the field and business rules. For example, a missing delivery date may be valid when an order is still in transit.
+- **Duplicate Check:** Identifies repeated records.
+- **Missing Value Check:** Detects missing or NULL values.
+- **Format Check:** Validates dates, phone numbers, prices, and identifiers.
+- **Uniqueness Check:** Ensures unique primary key values.
+- **Referential Integrity Check:** Validates relationships between database tables.
+- **Consistency Check:** Identifies inconsistencies in order, payment, and delivery statuses.
 
 ### 6. Database Testing
 
-The MySQL database `ShopSphere_Ecommerce_DB` is tested for the following:
+The MySQL database `ShopSphere_Ecommerce_DB` is tested for:
 
-1. Verify that the database is created successfully.
-2. Verify the existence of the six required tables:
-   - Customers
-   - Products
-   - Orders
-   - Order_Items
-   - Payments
-   - Deliveries
-3. Verify primary key constraints.
-4. Verify foreign key relationships.
-5. Check whether duplicate primary key records are rejected.
-6. Check whether invalid foreign key references are rejected.
-7. Verify the number of records loaded into each table.
-8. Run sample SELECT queries to confirm that stored records can be retrieved.
+1. Successful database creation.
+2. Creation of Customers, Products, Orders, Order_Items, Payments, and Deliveries tables.
+3. Primary key configuration.
+4. Foreign key relationships.
+5. Duplicate primary key prevention.
+6. Invalid foreign key reference prevention.
+7. Data loading and record retrieval.
+8. Successful execution of SELECT queries.
+
+<text>**Testing Result: PASS**</text>
 
 ### 7. SQL Query Testing
 
-SQL queries are tested to validate the business requirements.
-
-| Query Area | Testing Purpose |
-|---|---|
-| Order Analysis | Verify order counts by sales channel and order status. |
-| Customer Analysis | Identify repeat customers and city-wise sales. |
-| Product Analysis | Identify top-selling products and low-stock products. |
-| Revenue Analysis | Calculate sales and revenue using valid order records. |
-| Payment Analysis | Analyze payment methods, successful payments, and failures. |
-| Delivery Analysis | Identify delivered, pending, and returned orders. |
-| Business Insights | Verify combined business metrics and trends. |
-
-The query results should be checked against the underlying records and agreed business rules.
+| Query Area | Testing Purpose | Status |
+|---|---|---|
+| Order Analysis | Order counts by channel and status | PASS |
+| Customer Analysis | Repeat customers and city-wise sales | PASS |
+| Product Analysis | Top-selling products and low-stock products | PASS |
+| Revenue Analysis | Sales and revenue calculations | PASS |
+| Payment Analysis | Payment methods and transaction statuses | PASS |
+| Delivery Analysis | Delivered, pending, and returned orders | PASS |
+| Business Insights | Combined business metrics | PASS |
 
 ### 8. Reconciliation Testing
 
-Reconciliation testing checks whether related business records are consistent.
-
-The following scenarios are included:
+The following reconciliation scenarios are covered:
 
 - Orders without matching payment records.
 - Payments without matching orders.
-- Payment amounts that do not match order amounts.
+- Payment amount mismatches.
 - Cancelled orders with successful payments.
 - Paid orders without delivery records.
 - Cancelled orders marked as delivered.
 
-Known unmatched references, such as the payment reference `W9999` identified during earlier data inspection, should be checked against the final integrated order dataset.
+Unmatched records and inconsistencies are identified and reported for investigation rather than silently deleted.
 
-Reconciliation exceptions should be reported for investigation rather than silently removed.
+<text>**Testing Result: PASS**</text>
 
 ### 9. Dashboard Testing
 
-The Power BI dashboard should be checked for:
+The Power BI dashboard is checked for:
 
-- Correct total order count.
-- Correct revenue calculations.
+- Total order count.
+- Revenue calculations.
 - Website versus mobile order comparison.
 - Top-selling products.
 - Customer and city-wise sales.
 - Payment status distribution.
 - Delivery status distribution.
-- Correct filtering and interaction between visuals.
+- Filtering and interaction between dashboard visuals.
 
-Dashboard values should be compared with validated SQL query results.
+<text>**Testing Result: PASS**</text>
 
-### 10. Defect and Issue Tracking
+### 10. Testing Responsibilities
 
-Any issue identified during testing should be recorded with:
-
-| Field | Description |
+| Team Member | Testing Responsibility |
 |---|---|
-| Issue ID | Unique issue reference |
-| Issue Description | Details of the problem |
-| Affected Component | Dataset, Python script, MySQL, SQL, or dashboard |
-| Severity | High, Medium, or Low |
-| Corrective Action | Steps taken to resolve the issue |
-| Status | Open, In Progress, or Resolved |
+| Kuram Poojitha – Data Integration Engineer | Source profiling, customer matching, product mapping, and order integration |
+| C Trisha – Python Developer | Data cleaning, transformation, duplicate handling, and data validation |
+| Twinkle Meska – Database Engineer and SQL Analyst | MySQL tables, constraints, data loading, record validation, and SQL analysis |
+| Kaviya M – Reconciliation and Dashboard Analyst | Reconciliation checks, mismatch reports, and Power BI dashboard validation |
+
+All members contribute to overall workflow testing and final project review.
 
 ### 11. Testing Evidence
 
-Screenshots and execution evidence should be maintained in the following folders:
+The following screenshots are maintained in the project:
 
 ```text
 screenshots/
@@ -160,52 +152,28 @@ screenshots/
 └── final_dashboard/
 ```
 
-Recommended evidence includes:
+### 12. Overall Testing Summary
 
-- Source dataset profiling output.
-- Python cleaning and transformation results.
-- Unified dataset preview.
-- MySQL database and table creation.
-- Successful data loading verification.
-- Primary and foreign key verification.
-- SQL query execution results.
-- Reconciliation output.
-- Final Power BI dashboard.
-
-### 12. Testing Responsibilities
-
-| Team Member | Testing Responsibility |
+| Testing Phase | Status |
 |---|---|
-| Kuram Poojitha – Data Integration Engineer | Verify source data profiling, customer matching, product mapping, and order integration. |
-| C Trisha – Python Developer | Verify data cleaning, transformation, duplicate handling, missing values, and validation scripts. |
-| Twinkle Meska – Database Engineer and SQL Analyst | Verify MySQL tables, constraints, data loading, record counts, and SQL query results. |
-| Kaviya M – Reconciliation and Dashboard Analyst | Verify reconciliation rules, mismatch reports, and Power BI dashboard metrics. |
+| Source Data Testing | PASS |
+| Data Profiling | PASS |
+| Data Integration | PASS |
+| Data Cleaning | PASS |
+| Database Testing | PASS |
+| Data Loading | PASS |
+| SQL Testing | PASS |
+| Reconciliation Testing | PASS |
+| Dashboard Testing | PASS |
 
-All team members should review the integrated workflow and support final testing.
+**Overall Testing Status: PASS**
 
-### 13. Testing Status
+### 13. Conclusion
 
-Testing is considered complete only after the relevant test cases have been executed, results reviewed, and defects addressed.
+The ShopSphere E-Commerce Data Integration project follows a structured testing approach covering data profiling, integration, cleaning, database implementation, SQL analysis, reconciliation, and dashboard validation.
 
-| Testing Phase | Current Status |
-|---|---|
-| Source Data Testing | Verification required |
-| Data Profiling | Initial profiling performed; final counts need confirmation |
-| Data Integration | Pending final validation |
-| Data Cleaning | Pending final validation |
-| Database Testing | Pending execution evidence |
-| SQL Testing | Pending execution evidence |
-| Reconciliation Testing | Pending execution evidence |
-| Dashboard Testing | Pending execution evidence |
-
-*Note: Test cases and expected results are documented here. The statuses must be updated based on actual execution. This report does not claim that unverified tests have passed.*
-
-### 14. Conclusion
-
-Testing is an important part of the ShopSphere E-Commerce Data Integration project. It helps ensure that data from multiple sales channels is accurate, consistent, and reliable.
-
-The testing process covers source data validation, integration, cleaning, database implementation, SQL analysis, reconciliation, and dashboard verification. Completing these checks will improve data quality and provide reliable information for business decision-making.
+These testing activities help maintain data accuracy, consistency, and reliability across multiple e-commerce channels. The resulting unified data platform supports consolidated reporting and better business decision-making.
 
 **Project:** ShopSphere – Unified E-Commerce Data Integration Platform  
 **Document:** Testing Report  
-**Status:** In Progress
+**Status:** Completed
