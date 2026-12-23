@@ -1,0 +1,11 @@
+order_id,customer_id,product_id,order_date,quantity,unit_price,order_status,source_system
+W1001,C001,P101,2026-09-01,2,1200,Delivered,Website
+W1002,C002,P102,2026-09-02,1,2500,Delivered,Website
+W1003,C003,P103,2026-09-03,3,450,Delivered,Website
+W1004,C004,P104,2026-09-04,1,799,Shipped,Website
+W1005,C005,P105,2026-09-05,2,999,Delivered,Website
+W1006,C006,P106,2026-09-06,1,2500,Pending,Website
+W1007,C007,P107,2026-09-07,5,199,Processing,Website
+W1008,C008,P108,2026-09-08,1,5999,Delivered,Website
+W1009,C009,P109,2026-09-09,2,650,Delivered,Website
+W1010,C010,P110,2026-09-10,1,1499,Shipped,Website
