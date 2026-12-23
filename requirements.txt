@@ -1,0 +1,10 @@
+
+pandas
+numpy
+mysql-connector-python
+SQLAlchemy
+matplotlib
+seaborn
+openpyxl
+python-dotenv
+pytest
