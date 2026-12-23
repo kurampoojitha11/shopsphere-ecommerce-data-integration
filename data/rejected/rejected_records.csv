@@ -1,0 +1,4 @@
+source_file,record_id,reason,record_data
+payments.csv,PAY014,Orphan payment - order W9999 not found,W9999
+website_orders.csv,W1001,Duplicate order removed,W1001
+customers.csv,C001,Duplicate customer removed,C001

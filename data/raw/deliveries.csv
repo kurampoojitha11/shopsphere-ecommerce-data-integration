@@ -1,0 +1,17 @@
+delivery_id,order_reference,courier_partner,dispatch_date,delivery_date,delivery_status
+DEL001,W1001,BlueDart,2026-09-02,2026-09-04,Delivered
+DEL002,W1002,Delhivery,2026-09-03,2026-09-05,Delivered
+DEL003,W1003,DTDC,2026-09-04,2026-09-06,Delivered
+DEL004,W1004,Ecom Express,2026-09-05,,In Transit
+DEL005,W1005,BlueDart,2026-09-06,2026-09-08,Delivered
+DEL006,W1007,,, ,Not Dispatched
+DEL007,W1008,Delhivery,2026-09-09,2026-09-11,Delivered
+DEL008,W1009,DTDC,2026-09-10,2026-09-12,Delivered
+DEL009,W1010,Ecom Express,2026-09-11,,In Transit
+DEL010,M2001,BlueDart,2026-09-03,2026-09-05,Delivered
+DEL011,M2002,Delhivery,2026-09-04,2026-09-06,Delivered
+DEL012,M2003,DTDC,2026-09-05,,In Transit
+DEL013,M2005,BlueDart,2026-09-07,2026-09-09,Delivered
+DEL014,M2008,Delhivery,2026-09-10,2026-09-12,Delivered
+DEL015,M2009,DTDC,2026-09-11,2026-09-13,Returned
+DEL016,M2010,Ecom Express,2026-09-12,2026-09-14,Delivered
