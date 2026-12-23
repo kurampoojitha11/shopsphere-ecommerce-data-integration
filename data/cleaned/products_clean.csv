@@ -1,0 +1,11 @@
+product_id,product_name,category,brand,unit_price,stock_quantity
+P101,Wireless Mouse,Electronics,Logitech,1200,120
+P102,Bluetooth Headphones,Electronics,Sony,2500,80
+P103,Notebook Pack,Stationery,Classmate,450,200
+P104,Desk Lamp,Home & Kitchen,Philips,799,12
+P105,Running Shoes,Sports,Nike,999,10
+P106,Backpack,Travel,American Tourister,2500,75
+P107,USB Cable,Electronics,Mi,199,300
+P108,Smart Watch,Electronics,Noise,5999,8
+P109,Cotton T-Shirt,Fashion,Puma,650,150
+P110,Laptop Bag,Travel,Lenovo,1499,60
