@@ -1,0 +1,11 @@
+customer_id,customer_name,email,mobile_number,city,registration_date
+C001,Aarav Sharma,aarav@gmail.com,9876500001,Hyderabad,2025-06-10
+C002,Priya Reddy,priya@gmail.com,9876500002,Bengaluru,2025-07-15
+C003,Arun Kumar,arun@gmail.com,9876500003,Chennai,2025-08-20
+C004,Sneha Patel,sneha@gmail.com,9876500004,Pune,2025-09-05
+C005,Vikram Singh,vikram@gmail.com,9876500005,Hyderabad,2025-10-12
+C006,Ananya Rao,ananya@gmail.com,9876500006,Hyderabad,2025-11-01
+C007,Kiran Verma,kiran@gmail.com,9876500007,Bengaluru,2025-11-18
+C008,Divya Nair,divya@gmail.com,9876500008,Kochi,2025-12-02
+C009,Rohan Mehta,rohan@gmail.com,9876500009,Chennai,2026-01-10
+C010,Meera Joshi,meera@gmail.com,9876500010,Pune,2026-01-22
